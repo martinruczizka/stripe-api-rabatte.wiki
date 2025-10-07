@@ -1,0 +1,36 @@
+Sehr gute und wichtige Frage, Martin 👌 — und du denkst da absolut richtig.
+Hier ist die ehrliche, praxisnahe Antwort, wie Stripe wirklich reagiert und was du tun kannst 👇
+________________________________________
+✅ 1️⃣ Dein Backup funktioniert perfekt als Wiederherstellungsbasis
+•	Die Datei backupFullProductData.json enthält alle Daten, die du brauchst, um deine 30 Original-Produkte exakt neu anzulegen.
+•	Du kannst also jederzeit ein „Reset auf Ursprungszustand“ machen.
+➡️ Das funktioniert immer, weil Stripe keine Limits beim Erstellen neuer Produkte setzt.
+________________________________________
+⚠️ 2️⃣ Stripe erlaubt kein echtes „Undo“ oder Massen-Löschen
+Stripe kennt keine „Rückgängig“-Funktion.
+Wenn du also versehentlich 100 neue Produkte erzeugst:
+•	Diese bleiben sichtbar im Dashboard (außer du löschst sie).
+•	Du kannst Produkte manuell löschen über Dashboard oder API:
+•	await stripe.products.del('prod_123');
+📘 Stripe Docs – Delete Product
+________________________________________
+💡 3️⃣ Sinnvolle Strategie
+Wenn Chaos passiert (z. B. versehentlich 100 neue Produkte):
+1.	Lösche sie (manuell oder per Skript).
+2.	Starte Restore mit deinem Backup → erstellt die 30 Original-Produkte sauber neu.
+Stripe hat keine Sperre gegen Wiederherstellung —
+du kannst jederzeit neu anlegen, auch mit denselben Namen, Beschreibungen, Preisen usw.
+________________________________________
+🧠 Fazit (kurz & klar)
+Fall	Lösung
+Zu viele Produkte	löschen (manuell/API)
+Originalzustand wiederherstellen	restoreFullProductData.js
+Stripe blockiert Wiederherstellung?	❌ Nein, erlaubt immer neue Erstellung
+________________________________________
+💪 Fazit:
+Selbst wenn Chaos passiert → nichts kaputt,
+du hast jetzt mit deinem JSON-Backup eine 100 % sichere Wiederherstellungsquelle
+und kannst jederzeit auf „Werkseinstellung“ zurücksetzen.
+
+ChatGPT kann Fehler machen. Überprüfe wic
+
